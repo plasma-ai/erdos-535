@@ -1,0 +1,462 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 535: sets without r equal pairwise gcds"
+  description: >-
+    A Lean proof of Erdős's conjectured upper bound f_r(N) ≤ N^{c/log log N}
+    for large N and of the sharp growth rate of f_r(N). For every r ≥ 3,
+    f_r(N) is the largest size of a subset of {1, …, N} with no r elements
+    of equal pairwise gcd. Its normalized logarithm tends to log b_r,
+    where b_r is the optimal exponential base for uniform r-sunflower-free
+    families. Abbott's 1966 prime-block argument gives the lower side, and
+    a sharper cutoff in Erdős's 1964 split gives the matching upper coefficient.
+    In Erdős's 1973 strong variant, H_r(k) is the largest size of a set
+    of positive integers with exactly k prime factors counted with
+    multiplicity and no r members of common pairwise gcd d with quotients
+    coprime to d. The three compared strong results give an existential
+    bound H_r(k) ≤ c_r^k, the root limit H_r(k)^{1/k} → 1 + b_r, and the
+    explicit bound H_r(k) ≤ (1 + b_r)^k for every k. The proofs use
+    OpenAI's vendored Lean proof of its fixed-base sunflower theorem of
+    24 November 2026, so all five results are unconditional. Earlier
+    public Lean proofs by Lynn Hughes and Kenta Kitamura cover the general
+    catalog upper bound, and Kitamura's also cover its r = 3 instance and
+    the strong existential bound. The 27 November 2026 search documented in
+    README.md found no earlier public account of the two sharp arithmetic
+    limits or the optimal explicit strong bound. The numerical value of b_r
+    is not determined here.
+  authors:
+    - "Ryan Pettry"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Pettry"
+    - "Jacob Parish"
+    - "Andrew Turner"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "11N25", "05D05"]
+
+sources:
+  - title: "Erdős Problem #535"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/535"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Accessed 2026-11-27. Bloom's catalog entry supplies the problem number
+      and statement. The indexed entry lists Erdős 1969, 1970 and 1973 as
+      its sources and records the fixed-base sunflower implication. The
+      indexed catalog and upstream data show the open label and nine
+      comments. An anonymous read of the live proof-claims tab on 2026-11-27
+      showed zero submissions.
+  - title: "Erdős Problem 535 discussion: fixed-base sunflower implication"
+    authors: ["Thomas F. Bloom"]
+    id: "https://www.erdosproblems.com/forum/thread/535#post-6021"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      On 2026-04-29 Bloom referred to Erdős's 1964 observation that a
+      fixed-base sunflower bound implies f_r(N) ≤ N^{c/log log N}
+      eventually. A minute earlier, in post 6020, he credited the
+      upper-bound method to Erdős's sketch.
+  - title: "Erdős Problem 535 discussion: multiplicity correction"
+    authors: ["Cong"]
+    id: "https://www.erdosproblems.com/forum/thread/535#post-5467"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      On 2026-04-16 Cong identified the multiplicity and coprime-quotient
+      conditions in Erdős's 1973 formulation, following the powers-of-two
+      counterexample to counting distinct prime factors on 2026-02-13.
+  - title: "Formal Conjectures PR #2199 and February review"
+    authors: ["Cong"]
+    contributors:
+      - name: "Moritz Firsching"
+        role: "Reviewer who reported AlphaProof's counterexamples"
+    id: "https://github.com/google-deepmind/formal-conjectures/pull/2199"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Cong submitted the statement formalization and corrected the
+      strong variant to count multiplicity in April 2026. On 2026-02-13
+      Firsching reported AlphaProof's powers-of-two disproofs of both the
+      exponential and factorial distinct-prime drafts in the PR review.
+  - title: "Formal Conjectures: ErdosProblems/535.lean"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/6fbb54f24ccc2e64dcfaffc28c58950e377110d2/FormalConjectures/ErdosProblems/535.lean"
+    type: "other"
+    relationship: "background"
+    note: >-
+      At commit 6fbb54f24ccc2e64dcfaffc28c58950e377110d2, dated 2026-09-18.
+      The definitions of NoConstantPairwiseGcdCoprimeSubsets, AllBigOmega
+      and f, and the statements of erdos_535 and
+      erdos_535.variants.sunflower_strong, are
+      copied verbatim into Challenge.lean apart from their category
+      attributes. The solved variants and first_open_case are not compared.
+  - title: "Számelméleti megjegyzések IV. Extremális problémák a számelméletben, I."
+    authors: ["P. Erdős"]
+    id: "https://users.renyi.hu/~p_erdos/1962-23.pdf#page=9"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Matematikai Lapok 13 (1962), 228–255. Problem 14, printed pp. 236–238,
+      poses the extremal question as A_k(n), with k in the role of r.
+      Erdős reports Schinzel's communicated upper bound for r = 3 and
+      a lower bound transferred from Moser's related extremal problem.
+  - title: "On a problem in elementary number theory and a combinatorial problem"
+    authors: ["P. Erdős"]
+    id: "https://doi.org/10.1090/S0025-5718-1964-0170852-8"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Math. Comp. 18 (1964), 644–646; scan at
+      https://users.renyi.hu/~p_erdos/1964-10.pdf. Display (4) gives
+      N^{c_r/log log N} < f_r(N) + 1 < N^{3/4+ε} eventually for fixed r,
+      some c_r > 0 and each ε > 0. A smaller lower constant absorbs the
+      shift from forcing threshold to maximum size. Page 644 also
+      observes existence of the root limit for the at-most-width sunflower
+      threshold and leaves finiteness open. Display (7) states the
+      arithmetic upper bound conditional on the sunflower conjecture, and
+      page 646 sketches its proof.
+      This development adapts the small- and large-prime split to prove
+      the catalog bound and sharpens its cutoff for the upper limit estimate.
+      Display (8) asks for the separate normalized arithmetic limit.
+  - title: "Intersection theorems for systems of sets"
+    authors: ["P. Erdős", "R. Rado"]
+    id: "https://doi.org/10.1112/jlms/s1-35.1.85"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      J. London Math. Soc. 35 (1960), 85–90. Introduces sunflowers and the
+      sunflower conjecture.
+  - title: "Some remarks on a combinatorial theorem of Erdős and Rado"
+    authors: ["H. L. Abbott"]
+    id: "https://doi.org/10.4153/CMB-1966-019-1"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Canad. Math. Bull. 9 (1966), 155–160. Theorem 1 gives the product
+      construction. This development adapts the transfer in display (7),
+      using disjoint blocks and distinct prime labels to bound f_r(N) below
+      at each fixed width. Taking the supremum over widths gives a lower
+      bound of log b_r for the normalized liminf.
+  - title: "An extremal problem in number theory"
+    authors: ["H. L. Abbott", "B. Gardner"]
+    id: "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/AE504749C4EC2CAAA0AD6561BCA7E22A/S0008439500067138a.pdf/an-extremal-problem-in-number-theory.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Canad. Math. Bull. 10 (1967), no. 2. Page 173 recalls the fixed-r
+      estimates. Theorem 1 treats r growing as a power of log N.
+  - title: "An extremal problem in number theory"
+    authors: ["H. L. Abbott", "D. Hanson"]
+    id: "https://doi.org/10.1112/blms/2.3.324"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Bull. London Math. Soc. 2 (1970), 324–326. Erdős's 1973 survey, §4,
+      reports their improved upper exponent 1/2 + o(1).
+  - title: "Problems and results on combinatorial number theory"
+    authors: ["P. Erdős"]
+    id: "https://users.renyi.hu/~p_erdos/1973-21.pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      A Survey of Combinatorial Theory, North-Holland (1973), 117–138.
+      Section 4 records Abbott's objection to the ordinary sunflower route
+      as then presented. Display (4.3) poses the exponential bound using
+      Ω(a) = k and quotients coprime to the common gcd. Section 4 gives
+      the factorial bound c_r^k k! from the Erdős–Rado method.
+  - title: "Sunflowers in Lattices"
+    authors: ["Geoffrey McKenna"]
+    id: "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v12i1r66/pdf"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Electron. J. Combin. 12 (2005), #R66. Lemma 2.1 gives the bound
+      k!(r−1)^k for families of divisors of a fixed integer with Ω = k
+      avoiding ordinary equal gcds. Its distributive-lattice representation
+      in §3 is related to the prime-power layer encoding.
+  - title: "Equal pairwise greatest common divisors and sunflowers"
+    authors: ["Hrishi Sunder", "Sourish Kumrawat", "Kireet Cheri"]
+    id: "https://hrishis18.github.io/gcd-sunflower-paper/gcd_sunflower_obstruction.pdf?v=20260428"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Unrefereed note revised on 2026-04-28. The prime-power layer identity
+      in §2, padding in Lemma 4.1 and the smooth/rough calculation in §4 give
+      exp((log(r − 1) + o(1)) log N/log log N) ≤ f_r(N) ≤
+      exp(O_r(log N · log log log N/log log N)).
+      This development adapts the layer identity and fresh-point padding
+      to transfer the optimal uniform sunflower bound to the catalog problem.
+  - title: "Improved bounds for the sunflower lemma"
+    authors: ["Ryan Alweiss", "Shachar Lovett", "Kewen Wu", "Jiapeng Zhang"]
+    id: "https://arxiv.org/abs/1908.08483"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Bloom credits these sunflower bounds in Erdős's reduction for
+      the earlier subpower estimate. The revised April note uses the
+      sharper Bell–Chueluecha–Warnke bound.
+  - title: "Note on Sunflowers"
+    authors: ["Tolson Bell", "Suchakree Chueluecha", "Lutz Warnke"]
+    id: "https://arxiv.org/abs/2009.09327"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Discrete Math. 344 (2021), 112367. Theorem 1 gives the uniform set
+      threshold (C r log k)^k for an r-sunflower in families of k-element
+      sets for k ≥ 2. Padding gives the bound used in Lemma 4.1 of the
+      April note.
+  - title: "Erdős Problem 535 discussion: sunflower bound citation"
+    authors: ["Nat Sothanaphan"]
+    id: "https://www.erdosproblems.com/forum/thread/535#post-5987"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      On 2026-04-28 Sothanaphan identified the required uniform bound
+      of Bell, Chueluecha and Warnke.
+  - title: "Erdős Problem 535 discussion: revised equal-gcd note"
+    authors: ["Hrishi Sunder"]
+    id: "https://www.erdosproblems.com/forum/thread/535#post-6013"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      On 2026-04-28 Sunder posted the revised note with the citation to
+      Bell, Chueluecha and Warnke and the padding argument.
+  - title: "An exponential bound for sunflowers"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf"
+    type: "paper"
+    relationship: "other"
+    note: >-
+      Unrefereed preprint dated 2026-11-24. Theorem 1.1 gives a quantitative
+      fixed-base bound for families of distinct sets of size at most k.
+      Pages 34–35 identify b_r as the limit of S_r(k)^{1/k} using Abbott's
+      1966 product and Fekete's lemma. Padding and a shift by one relate
+      this to Erdős's 1964 observation for at-most-width forcing
+      thresholds. The arithmetic results build on the fixed-base sunflower
+      theorem. The assembly uses the companion Lean theorem
+      OAI.Combinatorics.Sunflower.erdosRadoSunflower, which gives an
+      existential base for families of sets of size exactly k.
+  - title: "Papex listing for Erdős Problem #535"
+    authors: ["Papex"]
+    id: "https://papex.org/problems/erdos-problem-535"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Dates its listing of Kenta Kitamura's overlapping public Lean
+      formalization to 2026-11-26. Papex records the claim as reported
+      by Kitamura.
+  - title: "Erdős Problem #535: Sunflower-free sets of integers (working report)"
+    authors: ["Patrick White"]
+    id: "https://erdosproblemaday.com/report/535"
+    type: "other"
+    relationship: "other"
+    note: >-
+      AI-generated working report dated 2026-08-12. Gives a table of
+      reported exact values of f_3(N) through N = 125.
+  - title: "Erdős Problem #535: f_3(N) exactly for every N ≤ 64"
+    authors: ["Arhan Canli"]
+    id: "https://github.com/arhancanli/quantavane-erdos-results/blob/061fd875ec8de8ed7f7f6f58a11905b3a0f9f622/535/README.md"
+    type: "other"
+    relationship: "background"
+    note: >-
+      Reports exact values and optimal sets for 1 ≤ N ≤ 64, with separate
+      computational checks described in the repository.
+  - title: "Sharp growth rates in Erdős's equal-gcd problem"
+    authors: ["Plasma AI"]
+    id: "blueprint/proof.md"
+    type: "other"
+    relationship: "other"
+    note: >-
+      The accompanying blueprint records the contributions of this development.
+      erdos_535 proves the general catalog upper bound, already formalized
+      by Kitamura together with its r = 3 instance.
+      erdos_535.variants.sunflower_strong proves the existential strong bound,
+      also formalized by Kitamura. erdos_535_sharp identifies the normalized
+      catalog limit as log b_r. erdos_535_strong_sharp identifies the strong
+      root limit as 1 + b_r. erdos_535_strong_explicit proves the upper bound
+      H_r(k) ≤ (1 + b_r)^k for every k. The two limits and the identification
+      of the optimal bases, including the explicit strong bound, are the
+      contributions described in the blueprint. The Lean development is the
+      proof of record.
+
+related_formalizations:
+  - id: "https://github.com/LynnAnalytics/math/blob/1d3535fbab74f4366d876be1ef9bb9f937207558/erdos535.lean"
+    relationship: "independent"
+    note: >-
+      Earlier public work by Lynn Hughes. GitHub records this single commit
+      on 2026-11-25 at 07:49:51 UTC, and Erdős Problem a Day lists the
+      submission on 2026-11-25. The file proves the general catalog upper
+      bound (erdos_535) from OpenAI's erdosRadoSunflower theorem.
+  - id: "https://github.com/KitaKen1/erdos535-equal-pairwise-gcds/commit/962e156cca56704950f55323579858a332c142f2"
+    relationship: "independent"
+    note: >-
+      Overlapping prior public work by Kenta Kitamura. GitHub records the
+      initial commit 02031081f4d59e9a487eb60629f8b22073483068 on 2026-11-26
+      at 00:23:05 UTC and this first proof commit at 00:29:35 UTC with a
+      push at 00:29:37 UTC. Papex dates its listing to 2026-11-26.
+      This commit proves the general catalog upper bound (erdos_535), its
+      r = 3 instance (erdos_535.variants.first_open_case), and the strong
+      existential bound (erdos_535.variants.sunflower_strong) using the same
+      OpenAI sunflower theorem. Both catalog proofs use the layer reduction.
+      Kitamura's strong proof tags a second copy of each layer with the full
+      valuation and yields base C_r² from uniform base C_r. This is related
+      to the one-tag-per-prime method in Strong.lean. The compared strong
+      proofs here use weighted supports and disjoint-prime amplification.
+  - id: "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L38-L45"
+    relationship: "adapts"
+    note: >-
+      FinalAssembly.lean uses OAI.Combinatorics.Sunflower.erdosRadoSunflower
+      from the vendored import closure of FixedBase.lean in openai/math at
+      3344da59991ed94f9ba711217b29c1d760badfa6 under Apache-2.0.
+      vendor/OAI/FILES.txt lists the 7,272 vendored Lean files, ported to
+      Lean v4.35.0. Two proofs differ from upstream so that each kernel
+      Comparator runs can check them. blockPrinter_meter keeps the factor
+      10^19 out of its omega step, and meter_scopedFlags rewrites the closed
+      constant scopedGlue with a local equation, so that no checker
+      evaluates the length of a list with 137,770 entries. Both statements
+      are unchanged. vendor/OAI/README.md records these and every other port
+      edit. OpenAI credits the upstream proof artifacts to an unnamed
+      internal model.
+  - id: "https://github.com/ZIB-IOL/lemmata/tree/a2dd430f283febd755a6ee6932d0b0fdabfb330c"
+    relationship: "adapts"
+    note: >-
+      Transitive Lean dependency by Kirill Khoruzhii, vendored unchanged at
+      the revision pinned by OpenAI. The entry is under CC BY 4.0, whose
+      legal code is in vendor/Lemmata/LICENSE. vendor/Lemmata/README.md
+      lists the 37 Lean files and records the retained Apache-2.0 notices
+      for the adapted matrix sources.
+  - id: "https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838"
+    relationship: "adapts"
+    note: >-
+      MIT-licensed transitive Lean dependency by harfe, vendored at the
+      revision pinned by OpenAI with OpenAI's Lean compatibility patch,
+      distributed under Apache-2.0, applied.
+      vendor/FixedPointTheorems/README.md lists the five Lean files and
+      records the changes.
+
+status:
+  scope: >-
+    Comparator targets five unconditional theorems for every r ≥ 3, with
+    no hypotheses beyond their statements.
+    The catalog results are f_r(N) ≤ N^{c/log log N} for large N (erdos_535)
+    and log f_r(N) · log log N / log N → log b_r (erdos_535_sharp).
+    The strong results are the existential bound |A| ≤ c^k
+    (erdos_535.variants.sunflower_strong), the root limit
+    H_r(k)^{1/k} → 1 + b_r (erdos_535_strong_sharp), and the explicit bound
+    H_r(k) ≤ (1 + b_r)^k for every k (erdos_535_strong_explicit).
+    The numerical value of b_r is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      models: ["gpt-6.2-sol", "gpt-6.2-astra"]
+      tool_setup: "Lean v4.35.0, Mathlib v4.35.0, and Lake."
+      prompting_notes: >-
+        Assisted the Lean implementation of the arithmetic transfers, the
+        vendored source port and build recovery. Checked statement and
+        source alignment, reviewed public references, and wrote the
+        blueprint from the Lean source.
+    - method: "agent"
+      framework: "Claude Code"
+      models: ["claude-opus-5-5", "claude-fable-5-2"]
+      tool_setup: "Lean v4.35.0, Mathlib, Lake, and Comparator."
+      prompting_notes: >-
+        The project records use of these models without assigning specific
+        contributions to them. Claude Opus 5.5 revised the documentation and
+        metadata for publication.
+  notes: >-
+    Plasma AI developed the Lean formalization with AI agents under human
+    direction. The models and frameworks used to find the arguments were not
+    recorded. The vendored OAI library was produced by an internal OpenAI
+    model, as recorded upstream. Upstream records that the Lean code of the
+    vendored Lemmata entry was developed with OpenAI Codex.
+
+fidelity:
+  divergences: >-
+    The catalog asks to estimate f_r(N). The eventual upper bound and the
+    normalized limit address that estimate. The strong variant separately
+    follows Erdős's 1973 formulation, which counts prime factors with
+    multiplicity and requires coprime quotients. The
+    definitions of f, AllBigOmega and NoConstantPairwiseGcdCoprimeSubsets and
+    the statements of erdos_535 and erdos_535.variants.sunflower_strong are
+    those of formal-conjectures. optimalBase r is the supremum of
+    F.card^{1/m} over r-sunflower-free families F of m-element sets of
+    natural numbers with m ≥ 1; Mathlib's sSup is 0 on a set that is not
+    bounded above. The uniform sunflower bound makes this set bounded
+    (bddAbove_of_uniformSunflowerBound, applied in Erdos535/FinalAssembly.lean
+    and restated in scripts/StatementCheck.lean), and finite families on any
+    ground set reduce to families on ℕ.
+    strongExtremal r k is the supremum of attainable finite cardinalities,
+    a maximum under the strong bound. normalizedLog r N uses
+    Real.log, with log 0 = 0, and the k = 0 term of the root sequence is
+    x^{1/0} = 1. The initial terms do not affect the limits or the eventual
+    upper bound on f_r(N). Both strong bounds apply to every k.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human project lead checked the five statements in Challenge.lean
+    against the problem and confirmed that they formalize the claimed
+    result. The development builds on Lean v4.35.0. The build of Challenge and
+    Solution reports only the five deliberate Challenge.lean sorry warnings
+    and upstream linter and deprecation warnings in vendored files. The five
+    compared theorems depend only on propext, Classical.choice, and
+    Quot.sound. scripts/StatementCheck.lean proves on the built library,
+    with the same axioms, that for every r ≥ 3 the attainable sunflower bases
+    are bounded above, so optimalBase r is a real supremum and the least valid
+    base, and that the supremum defining strongExtremal r k is attained.
+    Comparator accepted all five theorems against
+    Challenge.lean in paranoid mode with Lean's default and paranoid
+    kernels, lean4lean, NanoDa, con-leche and con-ron. It exported the
+    declarations from the built modules on macOS with its sandbox disabled.
+    No independent review of the formalization has been recorded.
+
+alignment:
+  namespace: "Erdos535"
+  statements:
+    - source: "Formal Conjectures: ErdosProblems/535.lean"
+      lean: "Erdos535.erdos_535"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every r ≥ 3 there is c > 0 with f r N ≤ N^{c/log log N} for all
+        large N. This is erdos_535 of formal-conjectures, Erdős's conjecture
+        in Problem 535.
+    - source: "Sharp growth rates in Erdős's equal-gcd problem"
+      lean: "Erdos535.erdos_535_sharp"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        normalizedLog r N = log f r N · log log N / log N tends to
+        log (optimalBase r).
+    - source: "Formal Conjectures: ErdosProblems/535.lean"
+      lean: "Erdos535.erdos_535.variants.sunflower_strong"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The stronger conjecture of Erdős (1973): there is c_r > 0 with
+        |A| ≤ c_r^k for every set A of integers with Ω(a) = k and no r members
+        of common pairwise gcd d with quotients coprime to d.
+    - source: "Sharp growth rates in Erdős's equal-gcd problem"
+      lean: "Erdos535.erdos_535_strong_sharp"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        (strongExtremal r k)^{1/k} tends to 1 + optimalBase r.
+    - source: "Sharp growth rates in Erdős's equal-gcd problem"
+      lean: "Erdos535.erdos_535_strong_explicit"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every k, strongExtremal r k ≤ (1 + optimalBase r)^k.
+
+acknowledgements: "Mathlib, formal-conjectures, OpenAI's Lean formalization, Kirill Khoruzhii's Lemmata entry, harfe's fixed-point theorems, and the authors of the cited mathematical sources."

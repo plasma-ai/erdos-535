@@ -1,0 +1,45 @@
+name = "Erdos535"
+defaultTargets = ["OAI", "Erdos535", "Challenge", "Solution"]
+
+# No silently-introduced implicit binders anywhere in the corpus.
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+# Import closure of `OAI.Combinatorics.Sunflower.FixedBase` from openai/math, under its
+# upstream module names.
+[[lean_lib]]
+name = "OAI"
+srcDir = "vendor/OAI"
+globs = ["OAI.+"]
+# Preserve upstream private names used in exposed definitions during the module port.
+leanOptions = [
+  ["backward.privateInPublic", true],
+  ["backward.privateInPublic.warn", false],
+]
+
+[[lean_lib]]
+name = "FixedPointTheorems"
+srcDir = "vendor/FixedPointTheorems"
+globs = ["FixedPointTheorems.+"]
+
+[[lean_lib]]
+name = "Lemmata"
+srcDir = "vendor/Lemmata"
+globs = ["Lemmata.+"]
+
+[[lean_lib]]
+name = "Erdos535"
+globs = ["Erdos535.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

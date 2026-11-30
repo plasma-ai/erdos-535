@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos535.erdos_535", "Erdos535.erdos_535_sharp", "Erdos535.erdos_535.variants.sunflower_strong", "Erdos535.erdos_535_strong_sharp", "Erdos535.erdos_535_strong_explicit"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

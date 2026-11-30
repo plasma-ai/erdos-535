@@ -1,0 +1,33 @@
+name: Palomar preflight
+
+# Palomar's reusable verification workflow, run on the commit this workflow is
+# started on in its preparation-only preflight mode: it clones the commit and
+# checks its size, licence, metadata, pins and sources without building. The
+# complete verifier exceeds the hosted runner's time budget for this project.
+# The workflow reference and pipeline_commit name the same PalomarSubmission
+# commit.
+on:
+  workflow_dispatch:
+    inputs:
+      authorization_relationship:
+        description: Your relationship to this formalization, as Palomar records it
+        required: true
+        type: choice
+        options:
+          - I am a responsible author or maintainer
+          - I have approval from a responsible author or maintainer
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: preflight001
+      mode: preflight
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"comparator_config_path":"comparator.json","authorization_relationship":"{0}"}}', inputs.authorization_relationship) }}
