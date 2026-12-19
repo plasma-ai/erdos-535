@@ -26,12 +26,10 @@ project:
     limits or the optimal explicit strong bound. The numerical value of b_r
     is not determined here.
   authors:
-    - "Ryan Pettry"
+    - "Plasma AI"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Ryan Pettry"
-    - "Jacob Parish"
-    - "Andrew Turner"
+    - "Plasma AI"
 
 classification:
   arxiv: ["math.NT", "math.CO"]
